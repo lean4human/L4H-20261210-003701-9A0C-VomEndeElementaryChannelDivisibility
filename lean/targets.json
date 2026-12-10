@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-003701-9A0C-VomEndeElementaryChannelDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each finite dimension $n\\ge 2$, prove the following classification of right division by an elementary quantum channel $\\Psi_{t,x,y}$. For a quantum channel $\\Phi$, a finite Kraus representation $K=(K_j)_j$ of $\\Phi$, and an ordered orthogonal unit pair $(x,y)$, let $E_\\Phi(x,y)$ mean that $\\Phi\\circ\\Psi_{t,x,y}^{-1}$ is completely positive for some $0<t<1$. Let $N_K(x,y)$ and $S_K(x,y)$ be the Kraus subspace criteria of Proposition 1 and Theorem 1, respectively, as defined below.\n\n1. For every $\\Phi$, every such $K$, and every ordered orthogonal unit pair $(x,y)$, $N_K(x,y)\\iff E_\\Phi(x,y)$. For each $\\Phi$ and $K$, an ordered orthogonal unit pair satisfying $N_K$ exists if and only if one satisfying $E_\\Phi$ exists.\n2. There is a quantum channel $\\Phi$ with an ordered orthogonal unit pair satisfying $E_\\Phi$, yet for every finite Kraus representation $K$ of that same $\\Phi$, every ordered orthogonal unit pair fails $S_K$. This gives a counterexample to the sufficiency criterion being necessary, both at a fixed pair and when only existence of a pair is required.",
+          "title": "Vom Ende’s two converses for elementary quantum channel divisibility",
+          "value": "An exact Kraus subspace test determines when an elementary factor can be removed from the right. The two converses ask which of the off-diagonal and diagonal tests are required to obtain such a factor."
+        },
+        "zh": {
+          "statement": "对每个有限维数 $n\\ge 2$，证明以下关于初等量子信道 $\\Psi_{t,x,y}$ 的右分解分类。给定量子信道 $\\Phi$、它的有限 Kraus 表示 $K=(K_j)_j$ 以及有序正交单位向量对 $(x,y)$，以 $E_\\Phi(x,y)$ 表示存在 $0<t<1$ 使 $\\Phi\\circ\\Psi_{t,x,y}^{-1}$ 完全正。以 $N_K(x,y)$ 与 $S_K(x,y)$ 分别表示原文命题 1 和定理 1 的 Kraus 子空间判据，定义见下文。\n\n1. 对每个 $\\Phi$、它的每个有限 Kraus 表示 $K$ 和每个有序正交单位向量对 $(x,y)$，都有 $N_K(x,y)\\iff E_\\Phi(x,y)$。对每个 $\\Phi$ 和 $K$，存在满足 $N_K$ 的有序正交单位向量对，当且仅当存在满足 $E_\\Phi$ 的有序正交单位向量对。\n2. 存在一个量子信道 $\\Phi$，使某个有序正交单位向量对满足 $E_\\Phi$，而该 $\\Phi$ 的每一种有限 Kraus 表示 $K$ 都没有满足 $S_K$ 的有序正交单位向量对。这同时否证充分判据在固定向量对和只要求存在向量对两种读法下的必要性。",
+          "title": "Vom Ende 的初等量子信道右分解判据的两个逆命题",
+          "value": "精确的 Kraus 子空间判据决定何时能从右侧分离出初等因子。两个逆命题分别检验非对角约束与额外的对角约束在这一分解中的作用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende"
+        ],
+        "locator": "§V, p. 18 (PDF p. 18), paragraph beginning “An open question at this point is whether our sufficient condition is also necessary, and whether our necessary condition is also sufficient.”",
+        "path": "README.md",
+        "prior_credit": "Frederik vom Ende establishes necessity in Proposition 1 and sufficiency of the stronger criterion in Theorem 1, then asks both converses in §V. The pinned TrureTuring theorem ElementaryChannelDivisibility.result proves the exact necessary criterion and supplies, in every dimension at least two, a divisible channel with no pair satisfying the stronger criterion in any finite Kraus representation.",
+        "revision": "f8237d292141a68d7bab88edbb15e90d32c28065",
+        "sha256": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af"
+      },
+      "state": "preparing",
+      "target_digest": "cf7d200a260c358135afa59c9f103ef9669a7bd8d936c8f2e2aacbebdccd8938"
+    }
+  }
 }
