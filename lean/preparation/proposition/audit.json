@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cardinality guard includes dimension two. Positive semidefiniteness includes singular Choi matrices.",
+      "clause": "finite-complex-channels",
+      "conclusion": "The finite-dimensional Choi correspondence equates this positivity test with complete positivity at every finite amplification.",
+      "definitions": "A channel acts complex-linearly on square matrices. The Choi matrix uses the two input indices first and the output indices second.",
+      "dependencies": "Section II, page 4, gives the Choi formula and trace condition. The proof adapter uses the coordinate swap to the Mathlib Choi matrix.",
+      "hypotheses": "The channel hypotheses are positive semidefiniteness of its Choi matrix and equality of traces on every input.",
+      "nonvacuity": "The identity map is a channel in each permitted dimension. Two distinct coordinates provide orthogonal unit basis vectors.",
+      "quantifiers": "The outer binder ranges over every finite coordinate type of cardinality at least two. Trace preservation ranges over every input matrix.",
+      "scope_and_credit": "Frederik vom Ende supplies the channel definitions in Section II. The target uses the square-system case of those preliminaries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty family has zero action and cannot represent a trace-preserving map in a dimension of at least two.",
+      "clause": "finite-kraus-representations",
+      "conclusion": "The pointwise equality identifies the channel that each family represents, including every Kraus family tested for the counterexample.",
+      "definitions": "The action is the finite sum of K_j X K_j†, with complex conjugate transpose on the right.",
+      "dependencies": "Section II page 4 gives the sum formula. The adapter turns pointwise equality into equality with MatrixMap.of_kraus K K.",
+      "hypotheses": "The family represents the same CPTP map used in the theorem clause and may have redundant or zero operators.",
+      "nonvacuity": "Section II supplies a finite Kraus family for each CP map. The fixed result records this existence at lines 720–721.",
+      "quantifiers": "The representation identity holds on every input, and the theorem binds every finite index type and every representing family on that type.",
+      "scope_and_credit": "The finite families and their representation-independent complex span come from Section II. The fixed theorem quantifies over every such family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper defines the forward channel at both endpoints. The target uses dimension at least two and an interior parameter.",
+      "clause": "ordered-pair-and-elementary-channel",
+      "conclusion": "The forward map has the two Kraus terms of Definition 1. The target uses the pair and ket-bra definitions in the inverse formulation.",
+      "definitions": "The dot products conjugate the first vector. The ket-bra constructor gives the outer product with the conjugate of its second argument.",
+      "dependencies": "Definition 1 on page 6 supplies the forward map, Remark 1 on page 7 supplies the orthogonal specialization, and upstream lines 98–123 record these formulas.",
+      "hypotheses": "Each vector has norm one, their inner product vanishes, and the Kraus operators displayed for the divisor use a parameter strictly between zero and one.",
+      "nonvacuity": "Two distinct coordinate basis vectors give an ordered orthogonal unit pair, and one half is an admissible parameter.",
+      "quantifiers": "Both ordered variables belong to the same complex coordinate space. The divisor parameter is existential in the open real unit interval.",
+      "scope_and_credit": "Vom Ende defines the elementary map for linearly independent unit vectors and poses the two criteria for the orthogonal specialization used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to zero the inverse is the identity. At t equal to one the orthogonal elementary channel loses invertibility.",
+      "clause": "orthogonal-pair-inverse",
+      "conclusion": "The matrix action is RXR† minus t divided by 1−t times TXT†. The factor t arises from both uses of the square root in L_t.",
+      "definitions": "R is K_t inverse and is self-adjoint because its scalar is real and xx† is a projection. T is yx†, with adjoint xy†.",
+      "dependencies": "Lemma 3(i), Remark 1 and equation (2) on page 7 give the inverse. The fixed upstream inverse at lines 120–123 gives the same action.",
+      "hypotheses": "Orthogonality gives equation (2), and t strictly between zero and one makes both reciprocal square root and denominator well defined.",
+      "nonvacuity": "The parameter one half and a pair of distinct coordinate basis vectors satisfy all the hypotheses for this formula.",
+      "quantifiers": "The inverse acts on every input matrix for each admissible pair and parameter. Divides binds the real parameter explicitly.",
+      "scope_and_credit": "The manuscript states the orthogonal-vector inverse from Vom Ende, with the scalar and rank-one factors from L_t written explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval excludes the trivial identity factor at zero and the singular endpoint at one.",
+      "clause": "right-factor-and-cp-residual",
+      "conclusion": "A completely positive residual is thus a quantum channel and composing it with the forward Ψ on the right recovers Φ.",
+      "definitions": "LinearMap.comp composes Φ after the elementary inverse. The complete positivity requirement is the input-first Choi positivity of this residual.",
+      "dependencies": "The question after Remark 1 and Proposition 1 specify this composition. Upstream lines 730–738 state both inverse identities and residual trace and factorization.",
+      "hypotheses": "The channel Φ is trace preserving, and the inverse of the invertible trace-preserving Ψ preserves trace on every matrix.",
+      "nonvacuity": "Upstream result lines 739–743 supply a genuine E pair in every admitted dimension. The registered witness uses t equal to 3/4.",
+      "quantifiers": "For a fixed map and pair, an interior real parameter witnesses complete positivity. The factorization uses the same parameter in both occurrences of Ψ.",
+      "scope_and_credit": "The target treats elementary right division by the map specified in the paper, as in Proposition 1 and Theorem 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A full Kraus span has only zero in its complement. The same definition tests the larger complement of a singular Choi matrix.",
+      "clause": "necessary-kraus-criterion",
+      "conclusion": "The Lean equation is the off-diagonal y†K_j†Gx equal to zero. This is the necessary condition of Proposition 1(iii).",
+      "definitions": "The complex Submodule.span of Set.range K is the Kraus space. Membership in its orthogonal complement is tested by the trace of H†G for every H in the span.",
+      "dependencies": "Lemma 2 gives the complex Hilbert–Schmidt pairing. Linearity in G makes testing the whole complement equivalent to testing its basis as in Proposition 1.",
+      "hypotheses": "The main proposition applies this test with a CPTP map, its finite Kraus family and an ordered orthogonal unit pair.",
+      "nonvacuity": "The complement always contains zero, and no assumption that the Kraus span is full restricts the maps in the target.",
+      "quantifiers": "The quantifiers range over every matrix G in the complex Hilbert–Schmidt complement and every index j of the chosen family.",
+      "scope_and_credit": "Proposition 1(iii) on page 8 is Vom Ende’s necessary test. The manuscript variable y is the source’s x-perpendicular vector.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal equation is meaningful already in dimension two and also with a zero complement. The interval condition enters through the residual predicate.",
+      "clause": "sufficient-kraus-criterion",
+      "conclusion": "The two vanishings express Theorem 1(ii), which ensures existence of a completely positive residual. The target addresses their necessity.",
+      "definitions": "Replacing the leading y† in the off-diagonal scalar with x† gives the added diagonal test. Both use the same complex Kraus complement.",
+      "dependencies": "Section III B on page 10 states both equalities on a basis of the complement. Their linearity extends the test to every element of the complement.",
+      "hypotheses": "The criterion is applied to orthogonal unit pairs for CPTP maps. The stricter hypothesis of distinct projector outputs belongs to the rank-decrease claim.",
+      "nonvacuity": "The criteria hold for full Kraus span, among other cases. The frozen counterexample clause requires a divisible channel for which S fails at every pair.",
+      "quantifiers": "Both conjuncts use the same pair and Kraus family. The added equation is required for every complementary matrix and every Kraus index.",
+      "scope_and_credit": "Vom Ende proves sufficiency in Theorem 1. The separate rank-decrease assertion has its own additional hypothesis and remains outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same pair appears on both sides, also at dimension two, for nonminimal Kraus families and for singular Choi matrices.",
+      "clause": "fixed-pair-equivalence",
+      "conclusion": "The biconditional gives E implies N from Proposition 1 and N implies E as the affirmative answer to the necessary-condition converse.",
+      "definitions": "N is the off-diagonal test and E is existence of an interior parameter with a completely positive right residual.",
+      "dependencies": "Proposition 1(iii) and the Section V converse question anchor the statement. Fixed upstream lines 722–725 give this pairwise biconditional.",
+      "hypotheses": "CPTP, the finite Kraus representation identity and ordered unit orthogonality guard both sides of the equivalence.",
+      "nonvacuity": "Finite Kraus existence and the availability of orthogonal unit vectors in dimension at least two populate the stated domain.",
+      "quantifiers": "In every allowed dimension, the first conjunct fixes an arbitrary CPTP map, every finite representation of it, and every ordered orthogonal unit pair.",
+      "scope_and_credit": "Vom Ende proves the necessary direction. The fixed TrureTuring theorem includes the biconditional for every pair in this scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension two is included. Neither existence claim imposes a minimality condition on the family or a full-rank condition on its Choi matrix.",
+      "clause": "existential-pair-equivalence",
+      "conclusion": "The second conjunct equates existence of an N pair and existence of an E pair. The fixed-pair equivalence transfers the same witness in either direction.",
+      "definitions": "Each pair satisfies the same orthogonality predicate and either the off-diagonal test or complete positivity of an elementary right residual.",
+      "dependencies": "The pair existence question after Remark 1 and the reversal in Section V motivate this reading. Fixed upstream lines 726–729 state the equivalence.",
+      "hypotheses": "The outer channel and representation guards apply to both existential propositions on the same finite complex space.",
+      "nonvacuity": "Finite Kraus families exist for the channels in scope. The counterexample conjunct separately supplies an E witness in each covered dimension.",
+      "quantifiers": "The dimension, map and finite Kraus representation are fixed across the two existential claims. Each side binds its own ordered pair.",
+      "scope_and_credit": "This formulation follows the source’s channel-level existence question and is a distinct conjunct of the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct coordinates exist already in dimension two. The fixed witness uses a real parameter 3/4 strictly inside the unit interval.",
+      "clause": "uniform-counterexample-to-necessity",
+      "conclusion": "The E witness pair fails S, refuting fixed-pair necessity. Universal failure of S also refutes necessity in the existential reading.",
+      "definitions": "The positive property uses complete positivity of an elementary right residual. The negative property negates the conjunction that defines S.",
+      "dependencies": "Upstream lines 739–743 state the witness and all-family and all-pair quantifiers. Lines 683–715 give the registered construction.",
+      "hypotheses": "The witness is CPTP, every tested Kraus family represents that witness, and each tested pair satisfies both unit conditions and orthogonality.",
+      "nonvacuity": "The fixed witness is an elementary channel with parameter 15/16. Its two-operator family is nonempty and the fixed proof uses the square at 3/4.",
+      "quantifiers": "In each dimension the target chooses one channel with an E pair and tests every finite representation of that same channel at every orthogonal unit pair.",
+      "scope_and_credit": "The Section V question is Vom Ende’s. The fixed TrureTuring theorem proves the combined classification, including this counterexample to the sufficient test’s necessity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e1dc4d5bab14fef827a30de190a67ede5ee76d5445cfc856c90de2973624f182",
+  "repository": "lean4human/L4H-20261210-003701-9A0C-VomEndeElementaryChannelDivisibility",
+  "reviewer_operation": "site-review-7l4A3hOYIDCApV5oYNLcMljktm1XSRmtiXCGzwTKjyM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README records both Section V converses from page 18 of arXiv:2407.17103v3 with the domain and criteria to which the question refers. The clauses cover the channel, Kraus family, ordered pair, elementary map, inverse, composition and complement, alongside all three theorem obligations. Those obligations are the pointwise biconditional, its existential form and a same-channel counterexample with an E pair and universal failure of the stronger criterion. They cover both readings of each converse for orthogonal pairs. The paper separately locates rank decrease, other elementary factors, nonorthogonal pairs and the generation questions.",
+  "source_digest": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af",
+  "target_id": "proposition"
+}

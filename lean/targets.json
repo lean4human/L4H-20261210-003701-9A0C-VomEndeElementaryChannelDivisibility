@@ -24,6 +24,30 @@
           "value": "精确的 Kraus 子空间判据决定何时能从右侧分离出初等因子。两个逆命题分别检验非对角约束与额外的对角约束在这一分解中的作用。"
         }
       },
+      "review": {
+        "boundary_cases": "The cardinality guard includes dimension two. The inverse uses the interval 0 < t < 1. Complete positivity allows singular Choi matrices and zero or nonzero Kraus complements.",
+        "correspondence": {
+          "conclusion": "The off-diagonal test is equivalent to elementary right division, pointwise and under pair existence. One CPTP witness in each dimension has an E pair and defeats the stronger test at every pair in every finite Kraus representation.",
+          "correspondence": "The input-first Choi test expresses complete positivity. The elementary inverse is composed on the right of Φ, and the Hilbert–Schmidt trace and conjugated vector products recover both Kraus tests.",
+          "definitions": "Section II supplies complex CPTP maps, finite Kraus families and the Hilbert–Schmidt complement. Section III Definition 1 and equation (2) give the forward map and the orthogonal-pair inverse.",
+          "hypotheses": "Each channel acts on a fixed finite complex square matrix algebra of dimension at least two. Each Kraus family represents that channel, each pair is ordered and orthonormal, and the divisor parameter is real and strictly between zero and one.",
+          "reviewer": "site-review-7l4A3hOYIDCApV5oYNLcMljktm1XSRmtiXCGzwTKjyM",
+          "scope": "The classification addresses the Section V converses for orthogonal pairs and the paper’s specified elementary map. Theorem 1 treats rank reduction separately, and Remark 1 identifies the nonorthogonal extension.",
+          "source_statement": "The opening question of the second paragraph on page 18 in Section V of arXiv:2407.17103v3 asks both reversals of Proposition 1 and Theorem 1. The frozen manuscript states the resulting elementary right-division classification."
+        },
+        "dependencies": "The correspondence uses finite-dimensional Choi positivity, the finite Kraus representation and complex Hilbert–Schmidt inner product of Section II, and the orthogonal-pair inverse of equation (2). The proof adapter references TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "The coordinate and Kraus index types range over finite types. Matrix entries and vectors are complex, trace preservation covers every input matrix, and the scalar t is real.",
+        "evidence": {
+          "audit_sha256": "bc9d1ffebcd08d36eced3a9093a9543852e92dc794f9a53df0fba8297fd87f2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e1dc4d5bab14fef827a30de190a67ede5ee76d5445cfc856c90de2973624f182"
+        },
+        "nonvacuity": "Each dimension at least two admits ordered orthogonal unit basis vectors. Section II supplies finite Kraus representations, and the fixed result supplies an explicit divisible channel in every covered dimension.",
+        "preparer": "site-publication-f8237d292141a68d7bab88edbb15e90d32c28065",
+        "reviewer": "site-review-7l4A3hOYIDCApV5oYNLcMljktm1XSRmtiXCGzwTKjyM",
+        "source_sha256": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af",
+        "target_digest": "cf7d200a260c358135afa59c9f103ef9669a7bd8d936c8f2e2aacbebdccd8938"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende"
@@ -34,7 +58,7 @@
         "revision": "f8237d292141a68d7bab88edbb15e90d32c28065",
         "sha256": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf7d200a260c358135afa59c9f103ef9669a7bd8d936c8f2e2aacbebdccd8938"
     }
   }

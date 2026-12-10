@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A quantum channel is a complex-linear map on $M_n(\\mathbb C)$ that is completely positive (positive under every finite ancillary amplification) and preserves the trace of every input matrix.",
+      "id": "finite-complex-channels",
+      "lean_fragment": "abbrev vomEndeMatrixMap (n : Type u) :=\n  Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ\n\n/-- Choi matrix with the input index first, as in the paper. -/\nnoncomputable def vomEndeChoi {n : Type u} [Fintype n] [DecidableEq n] (Φ : vomEndeMatrixMap n) :\n    Matrix (n × n) (n × n) ℂ :=\n  fun p q => Φ (Matrix.single p.1 q.1 1) p.2 q.2\n\n/-- Complete positivity via Choi's theorem in finite dimension. -/\ndef vomEndeCP {n : Type u} [Fintype n] [DecidableEq n] (Φ : vomEndeMatrixMap n) : Prop :=\n  (vomEndeChoi Φ).PosSemidef\n\ndef vomEndeCPTP {n : Type u} [Fintype n] [DecidableEq n] (Φ : vomEndeMatrixMap n) : Prop :=\n  vomEndeCP Φ ∧ ∀ X, Matrix.trace (Φ X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite Kraus representation is a family with $\\Phi(X)=\\sum_j K_jXK_j^\\dagger$ for every $X$.",
+      "id": "finite-kraus-representations",
+      "lean_fragment": "def vomEndeKrausRepresentation {n : Type u} [Fintype n]\n    {ι : Type v} [Fintype ι] (K : ι → Matrix n n ℂ) (Φ : vomEndeMatrixMap n) : Prop :=\n  ∀ X, (∑ j, K j * X * (K j)ᴴ) = Φ X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vectors satisfy $x^\\dagger x=y^\\dagger y=1$ and $x^\\dagger y=0$. The elementary channel and its inverse for such a pair and $0<t<1$ are given by\n$$\nK_t=I+(\\sqrt{1-t}-1)xx^\\dagger,\\qquad L_t=\\sqrt{t}\\,yx^\\dagger,\\qquad\n\\Psi_{t,x,y}(X)=K_t X K_t^\\dagger+L_t X L_t^\\dagger.\n$$",
+      "id": "ordered-pair-and-elementary-channel",
+      "lean_fragment": "def vomEndeOrthogonalUnitPair {n : Type u} [Fintype n] (x y : n → ℂ) : Prop :=\n  star x ⬝ᵥ x = 1 ∧ star y ⬝ᵥ y = 1 ∧ star x ⬝ᵥ y = 0\n\nnoncomputable def vomEndeKetbra {n : Type u} (x y : n → ℂ) : Matrix n n ℂ :=\n  Matrix.vecMulVec x (star y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\Psi_{t,x,y}^{-1}(X)=K_t^{-1}XK_t^{-1}-\\frac{t}{1-t}\\,(yx^\\dagger)X(xy^\\dagger),\\qquad\nK_t^{-1}=I+\\bigl((1-t)^{-1/2}-1\\bigr)xx^\\dagger.\n$$",
+      "id": "orthogonal-pair-inverse",
+      "lean_fragment": "noncomputable def vomEndeElementaryInverse {n : Type u} [Fintype n] [DecidableEq n]\n    (t : ℝ) (x y : n → ℂ) : vomEndeMatrixMap n :=\n  let R : Matrix n n ℂ :=\n    1 + ((Real.sqrt (1 - t) : ℂ)⁻¹ - 1) • vomEndeKetbra x x\n  let T := vomEndeKetbra y x\n  LinearMap.mulLeftRight ℂ (R, Rᴴ) -\n    ((t / (1 - t) : ℝ) : ℂ) • LinearMap.mulLeftRight ℂ (T, Tᴴ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inverse in equation (2) preserves trace, so $E_\\Phi(x,y)$ is equivalent to the residual $\\Phi\\circ\\Psi_{t,x,y}^{-1}$ being a quantum channel and giving the right factorization $\\Phi=(\\Phi\\circ\\Psi_{t,x,y}^{-1})\\circ\\Psi_{t,x,y}$ for some such $t$.",
+      "id": "right-factor-and-cp-residual",
+      "lean_fragment": "def vomEndeDivides {n : Type u} [Fintype n] [DecidableEq n]\n    (Φ : vomEndeMatrixMap n) (x y : n → ℂ) : Prop :=\n  ∃ t : ℝ, 0 < t ∧ t < 1 ∧ vomEndeCP (Φ.comp (vomEndeElementaryInverse t x y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal K_\\Phi=\\operatorname{span}_{\\mathbb C}\\{K_j:j\\}$ and take its orthogonal complement for the Hilbert–Schmidt inner product $\\langle H,G\\rangle_{\\mathrm{HS}}=\\operatorname{tr}(H^\\dagger G)$. The condition $N_K(x,y)$ is $y^\\dagger K_j^\\dagger Gx=0$ for every $j$ and every $G\\in\\mathcal K_\\Phi^\\perp$.",
+      "id": "necessary-kraus-criterion",
+      "lean_fragment": "def vomEndeNecessary {n : Type u} [Fintype n] {ι : Type v} [Fintype ι]\n    (K : ι → Matrix n n ℂ) (x y : n → ℂ) : Prop :=\n  ∀ G : Matrix n n ℂ,\n    (∀ H ∈ Submodule.span ℂ (Set.range K), Matrix.trace (Hᴴ * G) = 0) →\n      ∀ j, star y ⬝ᵥ (((K j)ᴴ * G) *ᵥ x) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The condition $S_K(x,y)$ requires $N_K(x,y)$ and also $x^\\dagger K_j^\\dagger Gx=0$ for all the same $j,G$.",
+      "id": "sufficient-kraus-criterion",
+      "lean_fragment": "def vomEndeSufficient {n : Type u} [Fintype n] {ι : Type v} [Fintype ι]\n    (K : ι → Matrix n n ℂ) (x y : n → ℂ) : Prop :=\n  vomEndeNecessary K x y ∧\n    ∀ G : Matrix n n ℂ,\n      (∀ H ∈ Submodule.span ℂ (Set.range K), Matrix.trace (Hᴴ * G) = 0) →\n        ∀ j, star x ⬝ᵥ (((K j)ᴴ * G) *ᵥ x) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every $\\Phi$, every such $K$, and every ordered orthogonal unit pair $(x,y)$, $N_K(x,y)\\iff E_\\Phi(x,y)$.",
+      "id": "fixed-pair-equivalence",
+      "lean_fragment": "    (∀ (ι : Type v) [Fintype ι] (K : ι → Matrix n n ℂ)\n      (Φ : vomEndeMatrixMap n), vomEndeCPTP Φ → vomEndeKrausRepresentation K Φ →\n        ∀ x y : n → ℂ, vomEndeOrthogonalUnitPair x y →\n          (vomEndeNecessary K x y ↔ vomEndeDivides Φ x y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $\\Phi$ and $K$, an ordered orthogonal unit pair satisfying $N_K$ exists if and only if one satisfying $E_\\Phi$ exists.",
+      "id": "existential-pair-equivalence",
+      "lean_fragment": "        ((∃ x y : n → ℂ, vomEndeOrthogonalUnitPair x y ∧ vomEndeNecessary K x y) ↔\n          ∃ x y : n → ℂ, vomEndeOrthogonalUnitPair x y ∧ vomEndeDivides Φ x y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. There is a quantum channel $\\Phi$ with an ordered orthogonal unit pair satisfying $E_\\Phi$, yet for every finite Kraus representation $K$ of that same $\\Phi$, every ordered orthogonal unit pair fails $S_K$. This gives a counterexample to the sufficiency criterion being necessary, both at a fixed pair and when only existence of a pair is required.",
+      "id": "uniform-counterexample-to-necessity",
+      "lean_fragment": "    (∃ Φ : vomEndeMatrixMap n, vomEndeCPTP Φ ∧\n      (∃ x y : n → ℂ, vomEndeOrthogonalUnitPair x y ∧ vomEndeDivides Φ x y) ∧\n      ∀ (ι : Type v) [Fintype ι] (K : ι → Matrix n n ℂ),\n        vomEndeKrausRepresentation K Φ →\n          ∀ x y : n → ℂ, vomEndeOrthogonalUnitPair x y → ¬ vomEndeSufficient K x y)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8237d292141a68d7bab88edbb15e90d32c28065",
+  "reading": {
+    "en": {
+      "contribution": "The target records an exact off-diagonal criterion for a fixed pair and for the existence of a pair. It also encodes a divisible channel in each dimension at least two for which the two-part criterion fails at every ordered orthogonal unit pair in every finite Kraus representation.",
+      "credit": "Frederik vom Ende proves off-diagonal necessity and two-part sufficiency in Proposition 1 and Theorem 1, and asks their converses in Section V of arXiv:2407.17103v3. The fixed TrureTuring declaration ElementaryChannelDivisibility.result gives the classification encoded here.",
+      "motivation": "The Kraus subspace determines when the specified elementary channel can be removed from the right. The two reversals identify which matrix elements matter for this factorization.",
+      "statement": "For each finite dimension $n\\ge 2$, prove the following classification of right division by an elementary quantum channel $\\Psi_{t,x,y}$. For a quantum channel $\\Phi$, a finite Kraus representation $K=(K_j)_j$ of $\\Phi$, and an ordered orthogonal unit pair $(x,y)$, let $E_\\Phi(x,y)$ mean that $\\Phi\\circ\\Psi_{t,x,y}^{-1}$ is completely positive for some $0<t<1$. Let $N_K(x,y)$ and $S_K(x,y)$ be the Kraus subspace criteria of Proposition 1 and Theorem 1, respectively, as defined below.\n\n1. For every $\\Phi$, every such $K$, and every ordered orthogonal unit pair $(x,y)$, $N_K(x,y)\\iff E_\\Phi(x,y)$. For each $\\Phi$ and $K$, an ordered orthogonal unit pair satisfying $N_K$ exists if and only if one satisfying $E_\\Phi$ exists.\n2. There is a quantum channel $\\Phi$ with an ordered orthogonal unit pair satisfying $E_\\Phi$, yet for every finite Kraus representation $K$ of that same $\\Phi$, every ordered orthogonal unit pair fails $S_K$. This gives a counterexample to the sufficiency criterion being necessary, both at a fixed pair and when only existence of a pair is required.",
+      "title": "Vom Ende’s two converses for elementary quantum channel divisibility"
+    },
+    "zh": {
+      "contribution": "冻结目标把必要判据写成逐对和存在性两种充要性，并要求在每个至少二维的系统中给出一个反例信道。该信道有初等右因子，但它的每种有限 Kraus 表示在每个有序正交单位向量对上都不满足较强判据。",
+      "credit": "Frederik vom Ende 在 arXiv:2407.17103v3 的命题 1 给出必要性，在定理 1 给出较强判据的充分性，并在第 V 节提出两个逆命题。固定的 TrureTuring 声明 ElementaryChannelDivisibility.result 给出这里形式化的完整分类。",
+      "motivation": "Kraus 子空间决定何时可以从量子信道右侧分离给定的初等因子。两个逆命题分别检验非对角约束和附加对角约束在这一分解中的作用。",
+      "statement": "对每个有限维数 $n\\ge 2$，证明以下关于初等量子信道 $\\Psi_{t,x,y}$ 的右分解分类。给定量子信道 $\\Phi$、它的有限 Kraus 表示 $K=(K_j)_j$ 以及有序正交单位向量对 $(x,y)$，以 $E_\\Phi(x,y)$ 表示存在 $0<t<1$ 使 $\\Phi\\circ\\Psi_{t,x,y}^{-1}$ 完全正。以 $N_K(x,y)$ 与 $S_K(x,y)$ 分别表示原文命题 1 和定理 1 的 Kraus 子空间判据，定义见下文。\n\n1. 对每个 $\\Phi$、它的每个有限 Kraus 表示 $K$ 和每个有序正交单位向量对 $(x,y)$，都有 $N_K(x,y)\\iff E_\\Phi(x,y)$。对每个 $\\Phi$ 和 $K$，存在满足 $N_K$ 的有序正交单位向量对，当且仅当存在满足 $E_\\Phi$ 的有序正交单位向量对。\n2. 存在一个量子信道 $\\Phi$，使某个有序正交单位向量对满足 $E_\\Phi$，而该 $\\Phi$ 的每一种有限 Kraus 表示 $K$ 都没有满足 $S_K$ 的有序正交单位向量对。这同时否证充分判据在固定向量对和只要求存在向量对两种读法下的必要性。",
+      "title": "Vom Ende 的初等量子信道右分解判据的两个逆命题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-003701-9A0C-VomEndeElementaryChannelDivisibility",
+  "review_scope": {
+    "boundary_cases": "The cardinality guard includes dimension two. The inverse uses the interval 0 < t < 1. Complete positivity allows singular Choi matrices and zero or nonzero Kraus complements.",
+    "correspondence": {
+      "conclusion": "The off-diagonal test is equivalent to elementary right division, pointwise and under pair existence. One CPTP witness in each dimension has an E pair and defeats the stronger test at every pair in every finite Kraus representation.",
+      "correspondence": "The input-first Choi test expresses complete positivity. The elementary inverse is composed on the right of Φ, and the Hilbert–Schmidt trace and conjugated vector products recover both Kraus tests.",
+      "definitions": "Section II supplies complex CPTP maps, finite Kraus families and the Hilbert–Schmidt complement. Section III Definition 1 and equation (2) give the forward map and the orthogonal-pair inverse.",
+      "hypotheses": "Each channel acts on a fixed finite complex square matrix algebra of dimension at least two. Each Kraus family represents that channel, each pair is ordered and orthonormal, and the divisor parameter is real and strictly between zero and one.",
+      "reviewer": "site-review-7l4A3hOYIDCApV5oYNLcMljktm1XSRmtiXCGzwTKjyM",
+      "scope": "The classification addresses the Section V converses for orthogonal pairs and the paper’s specified elementary map. Theorem 1 treats rank reduction separately, and Remark 1 identifies the nonorthogonal extension.",
+      "source_statement": "The opening question of the second paragraph on page 18 in Section V of arXiv:2407.17103v3 asks both reversals of Proposition 1 and Theorem 1. The frozen manuscript states the resulting elementary right-division classification."
+    },
+    "dependencies": "The correspondence uses finite-dimensional Choi positivity, the finite Kraus representation and complex Hilbert–Schmidt inner product of Section II, and the orthogonal-pair inverse of equation (2). The proof adapter references TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "The coordinate and Kraus index types range over finite types. Matrix entries and vectors are complex, trace preservation covers every input matrix, and the scalar t is real.",
+    "nonvacuity": "Each dimension at least two admits ordered orthogonal unit basis vectors. Section II supplies finite Kraus representations, and the fixed result supplies an explicit divisible channel in every covered dimension.",
+    "preparer": "site-publication-f8237d292141a68d7bab88edbb15e90d32c28065",
+    "reviewer": "site-review-7l4A3hOYIDCApV5oYNLcMljktm1XSRmtiXCGzwTKjyM",
+    "source_sha256": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af",
+    "target_digest": "cf7d200a260c358135afa59c9f103ef9669a7bd8d936c8f2e2aacbebdccd8938"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende"
+    ],
+    "locator": "§V, p. 18 (PDF p. 18), paragraph beginning “An open question at this point is whether our sufficient condition is also necessary, and whether our necessary condition is also sufficient.”",
+    "path": "README.md",
+    "prior_credit": "Frederik vom Ende establishes necessity in Proposition 1 and sufficiency of the stronger criterion in Theorem 1, then asks both converses in §V. The pinned TrureTuring theorem ElementaryChannelDivisibility.result proves the exact necessary criterion and supplies, in every dimension at least two, a divisible channel with no pair satisfying the stronger criterion in any finite Kraus representation.",
+    "revision": "f8237d292141a68d7bab88edbb15e90d32c28065",
+    "sha256": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af"
+  },
+  "source_digest": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af",
+  "sources": {
+    "README.md": {
+      "sha256": "bf80dd6821ec2cc283c1bf21e911640f9e18fe4723ce68431e6e9c8902b643af"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\nuniverse u v\n\nabbrev vomEndeMatrixMap (n : Type u) :=\n  Matrix n n ℂ →ₗ[ℂ] Matrix n n ℂ\n\n/-- Choi matrix with the input index first, as in the paper. -/\nnoncomputable def vomEndeChoi {n : Type u} [Fintype n] [DecidableEq n] (Φ : vomEndeMatrixMap n) :\n    Matrix (n × n) (n × n) ℂ :=\n  fun p q => Φ (Matrix.single p.1 q.1 1) p.2 q.2\n\n/-- Complete positivity via Choi's theorem in finite dimension. -/\ndef vomEndeCP {n : Type u} [Fintype n] [DecidableEq n] (Φ : vomEndeMatrixMap n) : Prop :=\n  (vomEndeChoi Φ).PosSemidef\n\ndef vomEndeCPTP {n : Type u} [Fintype n] [DecidableEq n] (Φ : vomEndeMatrixMap n) : Prop :=\n  vomEndeCP Φ ∧ ∀ X, Matrix.trace (Φ X) = Matrix.trace X\n\ndef vomEndeKrausRepresentation {n : Type u} [Fintype n]\n    {ι : Type v} [Fintype ι] (K : ι → Matrix n n ℂ) (Φ : vomEndeMatrixMap n) : Prop :=\n  ∀ X, (∑ j, K j * X * (K j)ᴴ) = Φ X\n\ndef vomEndeOrthogonalUnitPair {n : Type u} [Fintype n] (x y : n → ℂ) : Prop :=\n  star x ⬝ᵥ x = 1 ∧ star y ⬝ᵥ y = 1 ∧ star x ⬝ᵥ y = 0\n\nnoncomputable def vomEndeKetbra {n : Type u} (x y : n → ℂ) : Matrix n n ℂ :=\n  Matrix.vecMulVec x (star y)\n\n/-- The inverse of the elementary channel for an orthogonal pair, equation (2). -/\nnoncomputable def vomEndeElementaryInverse {n : Type u} [Fintype n] [DecidableEq n]\n    (t : ℝ) (x y : n → ℂ) : vomEndeMatrixMap n :=\n  let R : Matrix n n ℂ :=\n    1 + ((Real.sqrt (1 - t) : ℂ)⁻¹ - 1) • vomEndeKetbra x x\n  let T := vomEndeKetbra y x\n  LinearMap.mulLeftRight ℂ (R, Rᴴ) -\n    ((t / (1 - t) : ℝ) : ℂ) • LinearMap.mulLeftRight ℂ (T, Tᴴ)\n\ndef vomEndeDivides {n : Type u} [Fintype n] [DecidableEq n]\n    (Φ : vomEndeMatrixMap n) (x y : n → ℂ) : Prop :=\n  ∃ t : ℝ, 0 < t ∧ t < 1 ∧ vomEndeCP (Φ.comp (vomEndeElementaryInverse t x y))\n\ndef vomEndeNecessary {n : Type u} [Fintype n] {ι : Type v} [Fintype ι]\n    (K : ι → Matrix n n ℂ) (x y : n → ℂ) : Prop :=\n  ∀ G : Matrix n n ℂ,\n    (∀ H ∈ Submodule.span ℂ (Set.range K), Matrix.trace (Hᴴ * G) = 0) →\n      ∀ j, star y ⬝ᵥ (((K j)ᴴ * G) *ᵥ x) = 0\n\ndef vomEndeSufficient {n : Type u} [Fintype n] {ι : Type v} [Fintype ι]\n    (K : ι → Matrix n n ℂ) (x y : n → ℂ) : Prop :=\n  vomEndeNecessary K x y ∧\n    ∀ G : Matrix n n ℂ,\n      (∀ H ∈ Submodule.span ℂ (Set.range K), Matrix.trace (Hᴴ * G) = 0) →\n        ∀ j, star x ⬝ᵥ (((K j)ᴴ * G) *ᵥ x) = 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Type u) [Fintype n] [DecidableEq n], 2 ≤ Fintype.card n →\n    (∀ (ι : Type v) [Fintype ι] (K : ι → Matrix n n ℂ)\n      (Φ : vomEndeMatrixMap n), vomEndeCPTP Φ → vomEndeKrausRepresentation K Φ →\n        ∀ x y : n → ℂ, vomEndeOrthogonalUnitPair x y →\n          (vomEndeNecessary K x y ↔ vomEndeDivides Φ x y)) ∧\n    (∀ (ι : Type v) [Fintype ι] (K : ι → Matrix n n ℂ)\n      (Φ : vomEndeMatrixMap n), vomEndeCPTP Φ → vomEndeKrausRepresentation K Φ →\n        ((∃ x y : n → ℂ, vomEndeOrthogonalUnitPair x y ∧ vomEndeNecessary K x y) ↔\n          ∃ x y : n → ℂ, vomEndeOrthogonalUnitPair x y ∧ vomEndeDivides Φ x y)) ∧\n    (∃ Φ : vomEndeMatrixMap n, vomEndeCPTP Φ ∧\n      (∃ x y : n → ℂ, vomEndeOrthogonalUnitPair x y ∧ vomEndeDivides Φ x y) ∧\n      ∀ (ι : Type v) [Fintype ι] (K : ι → Matrix n n ℂ),\n        vomEndeKrausRepresentation K Φ →\n          ∀ x y : n → ℂ, vomEndeOrthogonalUnitPair x y → ¬ vomEndeSufficient K x y)\n",
+    "state": "preparing",
+    "target_digest": "cf7d200a260c358135afa59c9f103ef9669a7bd8d936c8f2e2aacbebdccd8938"
+  },
+  "target_id": "proposition"
+}
