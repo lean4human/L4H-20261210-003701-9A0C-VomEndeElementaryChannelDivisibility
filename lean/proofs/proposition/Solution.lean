@@ -4,15 +4,15 @@ import D5.S3.Quantum.QuantumChannels.ElementaryChannelDivisibility
 
 open Matrix
 open scoped BigOperators ComplexOrder
-open D5.S3.Quantum.Foundation.FiniteKrausChannel.PhyslibLeaf
+open D5.S3.Quantum.Foundation.FiniteKrausChannel PhyslibLeaf
 open D5.S3.Quantum.QuantumChannels.ElementaryChannelDivisibility
 
 private theorem vomEnde_cp_iff {n : Type*} [Fintype n] [DecidableEq n]
-    (Φ : vomEndeMatrixMap n) : vomEndeCP Φ ↔ Φ.IsCompletelyPositive := by
+    (Φ : MatrixMap n n ℂ) : vomEndeCP Φ ↔ MatrixMap.IsCompletelyPositive Φ := by
+  change (Original8340Global.inputChoi Φ).PosSemidef ↔ MatrixMap.IsCompletelyPositive Φ
   constructor
   · intro h
     apply (MatrixMap.choi_PSD_iff_CP_map Φ).mpr
-    change (Original8340Global.inputChoi Φ).PosSemidef at h
     convert h.submatrix Prod.swap using 1
     ext p q
     rfl
